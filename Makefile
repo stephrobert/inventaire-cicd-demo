@@ -2,6 +2,6 @@ lint:
 	node --check src/inventaire.js
 
 test:
-	node --test test/
+	node --test
 
 .PHONY: lint test
