@@ -87,7 +87,7 @@ jobs:
           REF: ${{ env.IMAGE }}@${{ needs.build.outputs.digest }}
         run: |
           docker run -d --name app -p 8080:80 "$REF"
-          curl -fsS --retry 5 --retry-connrefused http://localhost:8080/ > /dev/null
+          curl -fsS --retry 5 --retry-connrefused --retry-all-errors http://localhost:8080/ > /dev/null
           curl -sS http://localhost:8080/version || true
 
   staging:
@@ -107,7 +107,7 @@ jobs:
           REF: ${{ env.IMAGE }}@${{ needs.build.outputs.digest }}
         run: |
           docker run -d --name app -p 8080:80 "$REF"
-          curl -fsS --retry 5 --retry-connrefused http://localhost:8080/ > /dev/null
+          curl -fsS --retry 5 --retry-connrefused --retry-all-errors http://localhost:8080/ > /dev/null
 
   production:
     needs: [build, staging]
